@@ -1,5 +1,56 @@
 if (typeof lucide !== 'undefined') lucide.createIcons();
 
+        // Tabbed Single-Page Navigation (Show one section at a time)
+        const pageSections = document.querySelectorAll('.page-section');
+        const navTabLinks = document.querySelectorAll('.nav-tab-link');
+
+        function activateTab(tabId) {
+            const targetId = document.getElementById(tabId) ? tabId : 'home';
+            pageSections.forEach(sec => {
+                if (sec.id === targetId) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            navTabLinks.forEach(link => {
+                if (!link.closest('header')) return;
+                if (link.getAttribute('data-tab') === targetId) {
+                    link.classList.add('bg-brand-600', 'text-white', 'font-semibold');
+                    link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                } else {
+                    link.classList.remove('bg-brand-600', 'text-white', 'font-semibold');
+                    link.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        navTabLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = link.getAttribute('data-tab');
+                if (tabId) {
+                    history.replaceState(null, '', '#' + tabId);
+                    activateTab(tabId);
+                }
+            });
+        });
+
+        const logoLink = document.querySelector('header a[href="#home"]');
+        if (logoLink) {
+            logoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                history.replaceState(null, '', '#home');
+                activateTab('home');
+            });
+        }
+
+        // Load initial tab from URL hash or default to 'home'
+        const initialHash = window.location.hash.replace('#', '') || 'home';
+        activateTab(initialHash);
+
         // Dark / Light Theme
         const themeToggleBtn = document.getElementById('theme-toggle');
         const htmlEl = document.documentElement;
