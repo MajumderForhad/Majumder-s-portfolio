@@ -1,0 +1,8 @@
+/* Custom Portfolio Styles — Mohammad Forhad Hossan Mojumder */
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+[contenteditable="true"]:focus { outline: 2px solid #059669; background-color: rgba(16, 185, 129, 0.08); padding: 2px 4px; }
