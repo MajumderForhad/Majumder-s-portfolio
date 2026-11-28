@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Forhad Hossan Mojumder — HR Professional Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
+        [contenteditable="true"]:focus { outline: 2px solid #059669; background-color: rgba(16, 185, 129, 0.08); padding: 2px 4px; }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-16 py-2 gap-2">
+                <!-- Monogram Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 text-white font-display font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        FM
+                    </span>
+                    <span class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white hidden sm:inline">
+                        Forhad Mojumder
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#home" data-tab="home" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Home</a>
+                    <a href="#about" data-tab="about" class="nav-tab-link px-2.5 py-2 rounded-lg transition">About</a>
+                    <a href="#experience" data-tab="experience" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Experience</a>
+                    <a href="#education" data-tab="education" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Education</a>
+                    <a href="#workshops" data-tab="workshops" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Workshops</a>
+                    <a href="#thoughts" data-tab="thoughts" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Thoughts</a>
+                    <a href="#achievements" data-tab="achievements" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Achievements</a>
+                    <a href="#memories" data-tab="memories" class="nav-tab-link px-2.5 py-2 rounded-lg transition">Memories</a>
+                </nav>
+
+                <!-- Right Controls: Clean Contact CTA & Theme Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="#contact" data-tab="contact" class="nav-tab-link px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Contact</span>
+                    </a>
+
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 transition">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="xl:hidden p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-800 transition">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-5 space-y-1">
+            <a href="#home" data-tab="home" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Home</a>
+            <a href="#about" data-tab="about" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+            <a href="#experience" data-tab="experience" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Work Experiences</a>
+            <a href="#education" data-tab="education" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Education</a>
+            <a href="#workshops" data-tab="workshops" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Training &amp; Workshops</a>
+            <a href="#thoughts" data-tab="thoughts" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Thoughts</a>
+            <a href="#achievements" data-tab="achievements" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Achievements</a>
+            <a href="#memories" data-tab="memories" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Memories</a>
+            <a href="#contact" data-tab="contact" class="mobile-nav-link nav-tab-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-brand-600 dark:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[75vh]">
+
+        <!-- 1. HOME / HERO SECTION -->
+        <section id="home" class="page-section py-12 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200/80 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        Executive (HR) • Care Nutrition Limited
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                        Mohammad Forhad Hossan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-700 to-brand-500">Mojumder</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        HR Professional specializing in recruitment, onboarding, ERP &amp; HRIS data management for <strong class="font-semibold text-slate-900 dark:text-white">350+ employees</strong>, payroll verification, and Bangladesh Labour Law compliance. Currently pursuing an MBA in HRM at Army IBA, BUP.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#experience" data-tab="experience" class="nav-tab-link px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition inline-flex items-center gap-2">
+                            Explore Experience
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#about" data-tab="about" class="nav-tab-link px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-800 transition inline-flex items-center gap-2">
+                            About Me
+                        </a>
+                        <button id="copy-email-btn" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-800 transition inline-flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                            <span>mf.majumder@gmail.com</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-brand-600"></i> Bashabo, Dhaka 1214</span>
+                        <span class="inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-4 h-4 text-brand-600"></i> +880 1822-759777</span>
+                    </div>
+                </div>
+
+                <!-- Hero Portrait Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-sm">
+                        <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-brand-500/25 via-emerald-400/15 to-amber-400/20 blur-xl"></div>
+                        <div class="relative rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-lg p-3">
+                            <img
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
+                                alt="Mohammad Forhad Hossan Mojumder"
+                                class="editable-img w-full h-80 sm:h-96 object-cover rounded-2xl"
+                            >
+                            <div class="mt-3 px-2 py-1 flex items-center justify-between text-xs">
+                                <span class="font-semibold text-slate-900 dark:text-white">HR Operations &amp; Compliance</span>
+                                <span class="text-brand-600 dark:text-brand-400 font-semibold">Dhaka, BD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="page-section hidden py-14 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-4">
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">About Me</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">
+                        People-first HR operations backed by economic insight.
+                    </h2>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            I am a dedicated Human Resources professional with hands-on experience across end-to-end recruitment, employee onboarding, attendance and leave administration, payroll verification, HR documentation, and workplace dispute resolution under Bangladesh Labour Law.
+                        </p>
+                        <p>
+                            Proficient in ERP and HR software systems, I maintain accurate digital records and analytical HR reports for over <strong class="font-semibold text-slate-900 dark:text-white">350+ employees</strong> while ensuring smooth daily coordination between corporate headquarters and field sales operations.
+                        </p>
+                    </div>
+
+                    <!-- Core Competencies -->
+                    <div class="pt-1">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Core HR &amp; Operational Competencies</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">Recruitment &amp; Onboarding</span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">ERP &amp; HRIS (350+ Profiles)</span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">Payroll Verification</span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">Attendance &amp; Leave Mgmt</span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">Bangladesh Labour Law</span>
+                            <span class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200">Employee Relations &amp; Grievances</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Personal & Language Facts -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <p class="font-display font-extrabold text-xl text-brand-600 dark:text-brand-400">350+</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Employee Records Managed</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Bangla &amp; English</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">High Proficiency (R/W/S)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Dhaka</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sabujbagh, Dhaka 1214</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                            <p class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Cumilla</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Nangalkot (Hometown)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. WORK EXPERIENCES SECTION -->
+        <section id="experience" class="page-section hidden py-14 sm:py-20">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Career Path</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Work Experiences</h2>
+            </div>
+
+            <div class="relative border-l-2 border-brand-200 dark:border-brand-900/70 ml-3 sm:ml-4 space-y-10">
+                <!-- Role 1 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-stone-50 dark:ring-slate-950"></span>
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Executive (HR)</h3>
+                                <p class="text-sm font-semibold text-brand-600 dark:text-brand-400">Care Nutrition Limited • Banani, Dhaka</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-fit">
+                                Jan 2025 – Present
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                            <li>Lead end-to-end recruitment procedures, structured employee onboarding, and regular job description updates.</li>
+                            <li>Maintain attendance, leave logs, and ERP/HRIS profiles for 350+ staff alongside payroll verification and HR letters.</li>
+                            <li>Handle employee inquiries, grievances, and dispute settlements in alignment with Bangladesh Labour Law and factory compliance rules.</li>
+                            <li>Coordinate HR policy communication and daily operational schedules with field sales teams nationwide.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-stone-50 dark:ring-slate-950"></span>
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Management Trainee (HR, Admin &amp; Trade Sales)</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Super Baghabari Ghee Co. • Pahartali, Chattogram</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">
+                                Nov 2023 – Dec 2024
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                            <li>Supported daily branch administration, operational coordination, order/delivery tracking, and credit control data management.</li>
+                            <li>Collaborated with trade sales teams on market development, promotional campaigns, and stakeholder relationship management.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Role 3 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-stone-50 dark:ring-slate-950"></span>
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Program Volunteer — ProHuRI Initiative</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Democracywatch • Ramna, Dhaka</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">
+                                Jan 2023 – Sep 2023
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside leading-relaxed">
+                            <li>Supported the <em>Promoting Human Rights and Inclusion (ProHuRI)</em> program advocating workplace safety, healthcare access, and rights for women domestic workers.</li>
+                            <li>Facilitated community yard meetings, organized medical camps, and led structured field data collection.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EDUCATION SECTION -->
+        <section id="education" class="page-section hidden py-14 sm:py-20">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Academic Background</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">Ongoing (2027)</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Master of Business Administration (MBA)</h3>
+                        <p class="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-1">Army IBA, Bangladesh University of Professionals (BUP)</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Major in Human Resource Management (HRM) • 2-Year Program.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="landmark" class="w-5 h-5"></i>
+                            </span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2023 • CGPA 3.45 / 4.00</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Bachelor of Economics (BEcon)</h3>
+                        <p class="text-sm font-semibold text-amber-600 dark:text-amber-400 mt-1">University of Dhaka</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">Major in Development Economics • 4-Year Honours Program.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Higher Secondary (HSC)</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2019 • GPA 4.75 / 5.00</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">National Ideal College, Dhaka</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Group: Humanities (2 Years)</p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Secondary (SSC)</span>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2017 • GPA 4.17 / 5.00</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Shah Waliullah Institute, Chattogram</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Group: Business Studies</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TRAINING, WORKSHOPS & SPEAKING SECTION -->
+        <section id="workshops" class="page-section hidden py-14 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Programs &amp; Media</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Training, Workshops &amp; Speaking</h2>
+                </div>
+                <div class="flex flex-wrap gap-2" id="workshop-filters">
+                    <button data-filter="all" class="workshop-filter active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white shadow-xs transition">All</button>
+                    <button data-filter="coordinator" class="workshop-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">Programs</button>
+                    <button data-filter="speaker" class="workshop-filter px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">Guest Speaker</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div data-category="coordinator" class="workshop-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mb-3">Coordinator</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Bangladesh Economics Olympiad 2023</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Served as Program &amp; Campaign Coordinator for a 4-day national economics competition and youth engagement campaign.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <span>Dhaka, Bangladesh</span>
+                        <span>14–17 June 2023</span>
+                    </div>
+                </div>
+
+                <div data-category="speaker" class="workshop-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 mb-3">Guest Speaker</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Radio Dhoni 91.2 FM</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Featured live on air discussing social achievements, child rights advocacy, and future initiatives of ECRSO.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <span>Dhaka, Bangladesh</span>
+                        <span>13 March 2023</span>
+                    </div>
+                </div>
+
+                <div data-category="speaker" class="workshop-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 mb-3">Guest Speaker</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">SA-TV — Youth Voice 2022</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Invited television panelist representing youth leadership and community development perspectives on SA-TV.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <span>Dhaka, Bangladesh</span>
+                        <span>23 October 2022</span>
+                    </div>
+                </div>
+
+                <div data-category="speaker" class="workshop-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 mb-3">Guest Speaker</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Spice FM 96.4</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Shared insights on environmental awareness and youth-led social action programs for ECRSO.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <span>Dhaka, Bangladesh</span>
+                        <span>16 March 2021</span>
+                    </div>
+                </div>
+
+                <div data-category="coordinator" class="workshop-card p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 mb-3">Elected Leadership</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Vice President — School Cabinet</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Elected student representative leading student welfare, discipline, and co-curricular initiatives at Shah Waliullah Institute.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                        <span>Chattogram</span>
+                        <span>Feb 2016 – Feb 2017</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. THOUGHTS / ESSAYS SECTION -->
+        <section id="thoughts" class="page-section hidden py-14 sm:py-20">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Reflections</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Thoughts</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between hover:border-brand-400/70 transition">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                            <span>HR Operations</span><span>•</span><span>4 min read</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            Data Integrity &amp; Empathy in Managing 350+ Employee Records
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            How accurate ERP record-keeping, transparent attendance policies, and clear communication build organizational trust across HQ and field teams.
+                        </p>
+                    </div>
+                    <button onclick="openArticleModal(0)" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline w-fit cursor-pointer">
+                        Read Reflection <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </article>
+
+                <article class="group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between hover:border-brand-400/70 transition">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                            <span>Labour Compliance</span><span>•</span><span>5 min read</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            Proactive Grievance Handling Under Bangladesh Labour Law
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Why structured listening, fair dispute resolution, and clear policy onboarding prevent workplace friction before it escalates.
+                        </p>
+                    </div>
+                    <button onclick="openArticleModal(1)" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline w-fit cursor-pointer">
+                        Read Reflection <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </article>
+
+                <article class="group p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between hover:border-brand-400/70 transition">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+                            <span>Development Economics</span><span>•</span><span>6 min read</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+                            Dignity at Work: Lessons from Grassroots Inclusion Programs
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Connecting development economics from the University of Dhaka with grassroots advocacy for women workers' safety and healthcare rights.
+                        </p>
+                    </div>
+                    <button onclick="openArticleModal(2)" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline w-fit cursor-pointer">
+                        Read Reflection <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- 7. ACHIEVEMENTS SECTION -->
+        <section id="achievements" class="page-section hidden py-14 sm:py-20">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Honors &amp; Roles</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Achievements &amp; Extra-Curriculars</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">2021 • Bangladesh</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-0.5">ECRSO Yearly Contribution Award</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Recognized by the Environment &amp; Children Rights Save Organization for dedicated social service and community leadership.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">2019 • Dhaka</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-0.5">Mercantile Bank Education Scholarship</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Awarded merit-based national academic scholarship by Mercantile Bank PLC in recognition of HSC academic excellence.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="megaphone" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-teal-600 dark:text-teal-400">Extra-Curricular Leadership</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-0.5">Campus Ambassador — Bangladesh Olympiad</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Represented student outreach, campus awareness, and academic event coordination across university networks.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-rose-600 dark:text-rose-400">Advisory Role</span>
+                        <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mt-0.5">Advisor — Social Awareness Workers (SAW)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Guiding youth volunteers on community welfare campaigns, civic awareness, and grassroots organizational planning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MEMORIES SECTION -->
+        <section id="memories" class="page-section hidden py-14 sm:py-20">
+            <div class="mb-12">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Visual Journal</p>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Memories</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Campus life at the University of Dhaka, media appearances, and field outreach milestones.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <figure class="group relative overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800 aspect-[4/3] border border-slate-200/80 dark:border-slate-800">
+                    <img
+                        src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
+                        alt="Bangladesh Economics Olympiad 2023"
+                        class="editable-img w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-5 text-white">
+                        <p class="text-xs font-medium text-brand-300">Dhaka • June 2023</p>
+                        <p class="font-display font-bold text-sm mt-0.5">Bangladesh Economics Olympiad Coordination</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800 aspect-[4/3] border border-slate-200/80 dark:border-slate-800">
+                    <img
+                        src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80"
+                        alt="Guest Speaker on Radio Dhoni 91.2 FM and SA-TV"
+                        class="editable-img w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-5 text-white">
+                        <p class="text-xs font-medium text-brand-300">Media &amp; Advocacy • Dhaka</p>
+                        <p class="font-display font-bold text-sm mt-0.5">Guest Speaker at Radio Dhoni 91.2 FM &amp; SA-TV</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-slate-200 dark:bg-slate-800 aspect-[4/3] border border-slate-200/80 dark:border-slate-800">
+                    <img
+                        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
+                        alt="University of Dhaka Development Economics"
+                        class="editable-img w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    >
+                    <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent p-5 text-white">
+                        <p class="text-xs font-medium text-brand-300">University of Dhaka • 2023</p>
+                        <p class="font-display font-bold text-sm mt-0.5">Bachelor of Economics (Development Economics)</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 9. CONTACT SECTION -->
+        <section id="contact" class="page-section hidden py-14 sm:py-20">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Get In Touch</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">Connect With Me</h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Open to HR leadership opportunities, corporate collaborations, and professional networking.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase">Phone</p>
+                        <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">+880 1822-759777</p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase">Email</p>
+                        <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">mf.majumder@gmail.com</p>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase">Location</p>
+                        <p class="font-display font-bold text-sm text-slate-900 dark:text-white mt-1">Sabujbagh, Dhaka 1214</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="font-display font-bold text-slate-900 dark:text-white">Mohammad Forhad Hossan Mojumder</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Executive (HR) • Dhaka, Bangladesh • mf.majumder@gmail.com</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span>&copy; 2026 All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400 dark:text-brand-600"></i>
+        <span id="toast-message">Action completed!</span>
+    </div>
+
+    <!-- Article Reader Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <span id="modal-meta" class="text-xs font-semibold text-brand-600 dark:text-brand-400">HR Operations</span>
+                <button onclick="closeArticleModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white mt-5"></h3>
+            <div id="modal-body" class="mt-4 space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script src="script.js"></script>
+</body>
+</html>
